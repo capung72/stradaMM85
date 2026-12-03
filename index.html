@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes">
+  <title>Database SMP Strada Marga Mulia 1985-88 Siang</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: #0a0a0a;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #boot {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #0a0a0a;
+      color: #d8ebe1;
+      z-index: 2;
+      transition: opacity .35s ease;
+    }
+    #boot.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #boot .logo-wrap {
+      width: min(200px, 42vw);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 8px 28px #0006;
+      padding: 10px 12px;
+    }
+    #boot .logo-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    #boot .title { font-size: 16px; font-weight: 700; color: #fff; text-align: center; }
+    #boot .sub { font-size: 12px; opacity: .7; text-align: center; }
+    #boot .spin {
+      width: 28px;
+      height: 28px;
+      border: 3px solid rgba(255,255,255,.2);
+      border-top-color: #c45c26;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin-top: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    iframe {
+      border: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #f4f7f5;
+    }
+
+    #config-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      background: #143d2e;
+      color: #e8f5ee;
+      padding: 28px 22px;
+      overflow: auto;
+    }
+    #config-error.show { display: block; }
+    #config-error h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #fff;
+    }
+    #config-error p, #config-error li {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #c5ddd0;
+    }
+    #config-error code {
+      display: block;
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #0f2a20;
+      border-radius: 8px;
+      color: #9fe6c0;
+      font-size: 12px;
+      word-break: break-all;
+    }
+    #config-error ol { padding-left: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       PENGATURAN:
+       1) WEB_APP_URL  → URL deployment Apps Script (/exec)
+       2) LOGO_SRC     → URL gambar ATAU biarkan data URI di bawah
+          Contoh ganti logo:
+            const LOGO_SRC = 'https://drive.google.com/uc?export=view&id=FILE_ID';
+            const LOGO_SRC = 'gambar-saya.png';  (file di folder yang sama)
+       ============================================================ -->
+  <script>
+    // ▼▼▼ GANTI URL WEB APP ▼▼▼
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbySGsOIVz3Rkz1OcS86XmL_nGiH-tQvKNgfdMC2OpmvyZEH5fSe4PJmhkH2mjvMVXyZ/exec';
+    // ▲▲▲ GANTI URL WEB APP ▲▲▲
+
+    // ▼▼▼ LOGO (kosongkan '' untuk sembunyikan, atau ganti URL/path) ▼▼▼
+    const LOGO_SRC = 'logostrada1.png';
+    // ▲▲▲ LOGO ▲▲▲
+  </script>
+
+  <div id="boot">
+    <div class="logo-wrap" id="logoWrap">
+      <img id="bootLogo" alt="Logo SMP Strada Marga Mulia" width="160" height="100">
+    </div>
+    <div class="title">Alumni Strada MM 85-88</div>
+    <div class="sub">Memuat aplikasi…</div>
+    <div class="spin" aria-hidden="true"></div>
+  </div>
+
+  <div id="config-error">
+    <h1>URL web app belum diatur</h1>
+    <p>Buka file ini di editor teks, lalu ganti baris <strong>WEB_APP_URL</strong> dengan URL deployment Anda (berakhiran <strong>/exec</strong>).</p>
+    <code>const WEB_APP_URL = 'https://script.google.com/macros/s/...../exec';</code>
+    <ol>
+      <li>Apps Script → <strong>Deploy → Manage deployments</strong></li>
+      <li>Salin Web app URL</li>
+      <li>Tempel ke <code>WEB_APP_URL</code></li>
+      <li>Opsional: ganti <code>LOGO_SRC</code> ke URL/path gambar lain</li>
+      <li>Simpan & buka file di browser</li>
+    </ol>
+  </div>
+
+  <iframe id="app" title="Database Alumni SMP Strada Marga Mulia 85-88" allow="fullscreen"></iframe>
+
+  <script>
+    (function () {
+      var logo = document.getElementById('bootLogo');
+      var wrap = document.getElementById('logoWrap');
+      if (typeof LOGO_SRC === 'string' && LOGO_SRC.trim()) {
+        logo.src = LOGO_SRC.trim();
+        logo.onerror = function () { wrap.style.display = 'none'; };
+      } else {
+        wrap.style.display = 'none';
+      }
+
+      var url = (typeof WEB_APP_URL === 'string' ? WEB_APP_URL : '').trim();
+      var placeholder = /GANTI_DENGAN_ID_DEPLOYMENT_ANDA/i.test(url) || !url;
+
+      if (placeholder) {
+        document.getElementById('boot').classList.add('hide');
+        document.getElementById('config-error').classList.add('show');
+        return;
+      }
+
+      var frame = document.getElementById('app');
+      var boot = document.getElementById('boot');
+
+      frame.onload = function () {
+        setTimeout(function () { boot.classList.add('hide'); }, 400);
+      };
+      setTimeout(function () { boot.classList.add('hide'); }, 8000);
+
+      frame.src = url;
+    })();
+  </script>
+</body>
+</html>
